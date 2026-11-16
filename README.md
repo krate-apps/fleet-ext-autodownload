@@ -12,16 +12,66 @@
 </p>
 
 <p align="center">
+  <a href="#configuration">Configuration</a> ·
   <a href="#install">Install</a> ·
   <a href="https://github.com/krate-apps/fleet">Fleet</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket">Official bucket</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket/blob/main/extensions.md">All extensions</a> ·
   <a href="https://github.com/krate-apps/fleet/blob/main/docs/developer/create-extension.md">Create an extension</a>
+
 </p>
 
 ---
 
 <p align="center"><code>org.fleet.autodownload</code> · official Fleet extension · SDK worker package</p>
+
+
+<!-- fleet-config:start -->
+## Configuration
+
+Turn this extension **on/off** with **Extensions → Activate / Deactivate**. There is no separate Enabled checkbox in settings; Apply only saves options. After a Fleet host upgrade, use **Reload workers** if RPC returns `extension worker not active`.
+
+### Parameters
+
+#### Advanced DSL (fallback)
+
+IRC announce filters and grab history — use the first-party Configure view for day-to-day work.
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| Paused (`paused`) | boolean | no | — |
+| Dry run (`dryRun`) | boolean | no | — |
+| Watch scan interval (seconds) (`intervalSec`) | number | yes | — |
+| Start torrents after add (`start`) | boolean | no | — |
+| Remove watched file after successful add (`removeAfterAdd`) | boolean | no | — |
+| Grab journal retention (`grabRetention`) | number | no | Max grab history entries (1–5000, default 500). |
+| Watch directories (`dirsText`) | textarea | no | One absolute path per line under download_roots. Prefer the first-party Auto Download Configure UI. |
+| IRC servers (`ircServersText`) | textarea | no | One per line: id\|host\|port\|tls\|nick\|pass\|nickserv\|channels\|on |
+| Filters (`filtersText`) | textarea | no | One JSON object per line. Prefer the structured Auto Download Configure UI. |
+
+### Actions
+
+| Action | Notes |
+| --- | --- |
+| Scan watch dirs now | Primary; Target: `global` |
+| Restart IRC | Target: `global` |
+| Show grab history | Target: `global` |
+| Show IRC status | Target: `global` |
+| Test filter (see Configure UI) | Target: `global` |
+| Export servers/filters JSON | Target: `global` |
+
+### Additional UI
+
+The Configure UI is a first-party screen (not only the declarative form):
+
+- **Paused** — temporarily stop grabs while the worker stays activated.
+- **Dry-run** — match filters without enqueueing.
+- **Watch directories** — paths under download roots polled for `.torrent` / magnets.
+- **IRC servers** — host, port, TLS, nick, channels; each server can be enabled independently.
+- **Filters** — title/regex/label rules per server or channel; each filter can be enabled independently.
+- **Export / import** — JSON of IRC servers + filters (secrets omitted on export).
+
+<!-- fleet-config:end -->
 
 ## Install
 
